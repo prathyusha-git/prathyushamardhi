@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Prathyusha Mardhi · AI/ML Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+    :root{
+      --bg:#04080f;
+      --bg2:#070d1a;
+      --surface:#0b1425;
+      --surface2:#0f1c32;
+      --border:#1a2d4a;
+      --border2:#243d62;
+      --text:#e2ecf8;
+      --muted:#6b87aa;
+      --dim:#3a5278;
+
+      --aurora1:#4f9ef8;
+      --aurora2:#7c4dff;
+      --aurora3:#00e5c3;
+      --aurora4:#ff6b9d;
+
+      --glow1:rgba(79,158,248,0.18);
+      --glow2:rgba(124,77,255,0.15);
+      --glow3:rgba(0,229,195,0.13);
+    }
+
+    html{scroll-behavior:smooth;}
+    body{
+      font-family:'DM Sans',sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      font-size:15px;
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+
+    /* ── STARFIELD CANVAS ── */
+    #stars{
+      position:fixed;top:0;left:0;width:100%;height:100%;
+      pointer-events:none;z-index:0;
+    }
+
+    /* ── FLOATING ORBS ── */
+    .orb{
+      position:fixed;border-radius:50%;
+      filter:blur(90px);
+      pointer-events:none;z-index:0;
+      animation:drift 18s ease-in-out infinite alternate;
+    }
+    .orb1{width:500px;height:500px;top:-120px;left:-100px;background:radial-gradient(circle,rgba(79,158,248,0.13),transparent 70%);}
+    .orb2{width:400px;height:400px;top:40%;right:-80px;background:radial-gradient(circle,rgba(124,77,255,0.11),transparent 70%);animation-delay:-6s;}
+    .orb3{width:350px;height:350px;bottom:10%;left:30%;background:radial-gradient(circle,rgba(0,229,195,0.09),transparent 70%);animation-delay:-12s;}
+
+    @keyframes drift{
+      0%{transform:translate(0,0) scale(1);}
+      100%{transform:translate(30px,40px) scale(1.08);}
+    }
+
+    /* ── EVERYTHING SITS ABOVE CANVAS ── */
+    header,.hero,.skills-bar,section,div.alt-bg,div.research-wrap,div.about-wrap,footer{
+      position:relative;z-index:1;
+    }
+
+    /* ── NAV ── */
+    header{
+      background:rgba(4,8,15,0.82);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      border-bottom:0.5px solid var(--border);
+      position:sticky;top:0;z-index:100;
+    }
+    .nav-inner{max-width:1020px;margin:0 auto;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;}
+    .logo{
+      font-family:'DM Serif Display',serif;font-size:19px;
+      background:linear-gradient(90deg,var(--aurora1),var(--aurora3));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      text-decoration:none;letter-spacing:.3px;
+    }
+    nav a{
+      color:var(--muted);font-size:13px;text-decoration:none;margin-left:26px;
+      padding-bottom:3px;border-bottom:1.5px solid transparent;
+      transition:color .2s,border-color .2s;
+    }
+    nav a:hover{color:var(--aurora1);border-bottom-color:var(--aurora1);}
+
+    /* ── HERO ── */
+    .hero{padding:88px 2rem 96px;}
+    .hero-inner{max-width:1020px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;}
+    .hero-tag{
+      display:inline-flex;align-items:center;gap:8px;
+      border:0.5px solid var(--border2);
+      background:rgba(79,158,248,0.07);
+      color:var(--aurora1);font-size:11.5px;font-weight:500;
+      letter-spacing:1.1px;text-transform:uppercase;
+      padding:6px 16px;border-radius:20px;margin-bottom:22px;
+    }
+    .hero-tag::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--aurora3);box-shadow:0 0 8px var(--aurora3);animation:pulse 2s infinite;}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+    .hero h1{
+      font-family:'DM Serif Display',serif;font-size:52px;line-height:1.1;
+      color:#fff;margin-bottom:18px;
+    }
+    .hero h1 .grad{
+      background:linear-gradient(100deg,var(--aurora1) 0%,var(--aurora3) 50%,var(--aurora2) 100%);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .hero p{font-size:16px;color:var(--muted);line-height:1.8;max-width:540px;}
+    .hero-actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;}
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--aurora1),var(--aurora2));
+      color:#fff;padding:12px 26px;border-radius:8px;font-size:14px;font-weight:500;
+      text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+      box-shadow:0 0 24px rgba(79,158,248,0.25);
+      transition:box-shadow .25s,transform .2s;
+    }
+    .btn-primary:hover{box-shadow:0 0 36px rgba(79,158,248,0.4);transform:translateY(-1px);}
+    .btn-ghost{
+      background:rgba(255,255,255,0.04);color:var(--aurora3);
+      padding:12px 26px;border-radius:8px;font-size:14px;font-weight:500;
+      text-decoration:none;border:0.5px solid rgba(0,229,195,0.35);
+      display:inline-flex;align-items:center;gap:8px;
+      transition:background .2s,box-shadow .2s;
+    }
+    .btn-ghost:hover{background:rgba(0,229,195,0.08);box-shadow:0 0 20px rgba(0,229,195,0.15);}
+
+    .hero-stats{display:flex;flex-direction:column;gap:28px;text-align:right;}
+    .stat-num{
+      font-family:'DM Serif Display',serif;font-size:46px;line-height:1;
+      background:linear-gradient(135deg,#fff,var(--aurora1));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    }
+    .stat-lbl{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.9px;margin-top:4px;}
+
+    /* ── SKILLS BAR ── */
+    .skills-bar{
+      background:rgba(11,20,37,0.7);
+      backdrop-filter:blur(10px);
+      border-top:0.5px solid var(--border);
+      border-bottom:0.5px solid var(--border);
+      padding:16px 2rem;
+    }
+    .skills-inner{max-width:1020px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+    .skills-label{font-size:12px;color:var(--dim);font-weight:500;margin-right:6px;white-space:nowrap;font-family:'JetBrains Mono',monospace;}
+    .skill-pill{
+      font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px;white-space:nowrap;
+      border:0.5px solid var(--border2);
+      color:var(--aurora1);background:rgba(79,158,248,0.07);
+      transition:background .2s,box-shadow .2s;cursor:default;
+    }
+    .skill-pill:hover{background:rgba(79,158,248,0.14);box-shadow:0 0 12px rgba(79,158,248,0.2);}
+    .skill-pill.g{color:var(--aurora3);background:rgba(0,229,195,0.07);border-color:rgba(0,229,195,0.25);}
+    .skill-pill.g:hover{background:rgba(0,229,195,0.14);box-shadow:0 0 12px rgba(0,229,195,0.2);}
+    .skill-pill.p{color:#b89fff;background:rgba(124,77,255,0.07);border-color:rgba(124,77,255,0.25);}
+    .skill-pill.p:hover{background:rgba(124,77,255,0.14);box-shadow:0 0 12px rgba(124,77,255,0.2);}
+
+    /* ── GENERIC SECTION ── */
+    .wrap{padding:72px 2rem;max-width:1020px;margin:0 auto;}
+    .alt-bg{background:rgba(7,13,26,0.6);border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);}
+    .section-header{display:flex;align-items:center;gap:16px;margin-bottom:10px;}
+    .section-title{
+      font-family:'DM Serif Display',serif;font-size:30px;
+      background:linear-gradient(90deg,#fff 60%,var(--aurora1));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      white-space:nowrap;
+    }
+    .section-line{flex:1;height:0.5px;background:linear-gradient(90deg,var(--border2),transparent);}
+    .section-sub{font-size:14px;color:var(--muted);margin-bottom:36px;max-width:640px;line-height:1.75;}
+
+    /* ── PROJECT CARDS ── */
+    .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+    .pcard{
+      background:var(--surface);
+      border:0.5px solid var(--border);
+      border-radius:12px;overflow:hidden;
+      display:flex;flex-direction:column;
+      transition:transform .25s,box-shadow .25s,border-color .25s;
+    }
+    .pcard:hover{
+      transform:translateY(-4px);
+      border-color:var(--border2);
+      box-shadow:0 8px 40px rgba(0,0,0,0.4),0 0 30px rgba(79,158,248,0.08);
+    }
+    .pcard-bar{height:2px;}
+    .bar-blue  {background:linear-gradient(90deg,var(--aurora1),var(--aurora3));}
+    .bar-purple{background:linear-gradient(90deg,var(--aurora2),var(--aurora4));}
+    .bar-teal  {background:linear-gradient(90deg,var(--aurora3),var(--aurora1));}
+    .bar-coral {background:linear-gradient(90deg,#ff6b4a,var(--aurora4));}
+
+    .pcard-top{padding:22px 22px 0;flex:1;}
+    .pcard-type{
+      display:inline-flex;align-items:center;gap:6px;
+      font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.9px;
+      color:var(--aurora1);background:rgba(79,158,248,0.08);
+      border:0.5px solid rgba(79,158,248,0.2);
+      padding:4px 10px;border-radius:4px;margin-bottom:13px;
+    }
+    .pcard-type.t{color:var(--aurora3);background:rgba(0,229,195,0.07);border-color:rgba(0,229,195,0.2);}
+    .pcard-type.v{color:#b89fff;background:rgba(124,77,255,0.07);border-color:rgba(124,77,255,0.2);}
+    .pcard-type.c{color:#ff9d7a;background:rgba(255,107,154,0.07);border-color:rgba(255,107,154,0.2);}
+    .pcard-title{font-family:'DM Serif Display',serif;font-size:20px;color:#e8f2ff;margin-bottom:10px;line-height:1.3;}
+    .pcard-desc{font-size:13.5px;color:var(--muted);line-height:1.72;}
+    .pcard-bottom{
+      padding:15px 22px 20px;margin-top:16px;
+      border-top:0.5px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    }
+    .ttags{display:flex;gap:6px;flex-wrap:wrap;}
+    .ttag{
+      background:rgba(255,255,255,0.04);color:var(--muted);
+      font-size:11px;padding:3px 10px;border-radius:4px;
+      border:0.5px solid var(--border);
+      font-family:'JetBrains Mono',monospace;
+    }
+    .clink{
+      font-size:12px;color:var(--aurora3);font-weight:500;
+      text-decoration:none;display:flex;align-items:center;gap:4px;
+      transition:color .2s,text-shadow .2s;
+    }
+    .clink:hover{text-shadow:0 0 12px var(--aurora3);}
+
+    /* ── TIMELINE ── */
+    .timeline{position:relative;padding-left:28px;}
+    .timeline::before{content:'';position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,var(--aurora1),var(--aurora2),transparent);}
+    .tl-item{position:relative;margin-bottom:40px;}
+    .tl-item:last-child{margin-bottom:0;}
+    .tl-dot{
+      position:absolute;left:-28px;top:5px;
+      width:15px;height:15px;border-radius:50%;
+      background:var(--aurora1);border:2px solid var(--bg);
+      box-shadow:0 0 10px var(--aurora1);
+    }
+    .tl-dot.g{background:var(--aurora3);box-shadow:0 0 10px var(--aurora3);}
+    .tl-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:5px;}
+    .tl-company{font-weight:500;font-size:15px;color:#e8f2ff;}
+    .tl-role{font-size:13px;color:var(--aurora1);font-weight:500;margin-bottom:4px;}
+    .tl-date{
+      font-size:11px;color:var(--aurora3);
+      background:rgba(0,229,195,0.08);
+      border:0.5px solid rgba(0,229,195,0.2);
+      padding:3px 12px;border-radius:20px;white-space:nowrap;
+      font-family:'JetBrains Mono',monospace;
+    }
+    .tl-points{list-style:none;margin-top:10px;}
+    .tl-points li{
+      font-size:13.5px;color:var(--muted);line-height:1.72;
+      padding-left:18px;position:relative;margin-bottom:6px;
+    }
+    .tl-points li::before{content:'›';position:absolute;left:0;color:var(--aurora1);font-size:16px;line-height:1.4;}
+
+    /* ── RESEARCH TABS ── */
+    .rtabs{display:flex;gap:8px;margin-bottom:32px;flex-wrap:wrap;}
+    .rtab{
+      padding:8px 20px;border-radius:6px;font-size:13px;font-weight:500;
+      cursor:pointer;border:0.5px solid var(--border2);
+      background:transparent;color:var(--muted);
+      font-family:'DM Sans',sans-serif;
+      transition:all .2s;
+    }
+    .rtab.active{
+      background:linear-gradient(135deg,rgba(79,158,248,0.15),rgba(124,77,255,0.15));
+      color:var(--aurora1);border-color:rgba(79,158,248,0.4);
+      box-shadow:0 0 16px rgba(79,158,248,0.1);
+    }
+    .rtab:hover:not(.active){background:rgba(255,255,255,0.04);color:var(--text);}
+
+    /* ── RESEARCH CARDS ── */
+    .rpanel{display:none;}
+    .rpanel.active{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+
+    .rcard{
+      background:var(--surface);
+      border:0.5px solid var(--border);
+      border-radius:12px;overflow:hidden;
+      display:flex;flex-direction:column;
+      transition:transform .25s,box-shadow .25s,border-color .25s;
+    }
+    .rcard:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:0 8px 40px rgba(0,0,0,0.35);}
+    .rc-bar{height:2px;}
+    .rc-bar.clinical {background:linear-gradient(90deg,var(--aurora1),var(--aurora3));}
+    .rc-bar.finance  {background:linear-gradient(90deg,var(--aurora3),#00b4d8);}
+    .rc-bar.intersect{background:linear-gradient(90deg,var(--aurora2),var(--aurora4));}
+
+    .rc-body{padding:22px 22px 0;flex:1;}
+    .rc-domain{
+      display:inline-flex;align-items:center;gap:5px;
+      font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.9px;
+      padding:4px 10px;border-radius:4px;margin-bottom:13px;
+    }
+    .rc-domain.clinical {color:var(--aurora1);background:rgba(79,158,248,0.08);border:0.5px solid rgba(79,158,248,0.2);}
+    .rc-domain.finance  {color:var(--aurora3);background:rgba(0,229,195,0.07);border:0.5px solid rgba(0,229,195,0.2);}
+    .rc-domain.intersect{color:#b89fff;background:rgba(124,77,255,0.07);border:0.5px solid rgba(124,77,255,0.2);}
+
+    .rc-title{font-family:'DM Serif Display',serif;font-size:18px;color:#e8f2ff;margin-bottom:8px;line-height:1.35;}
+    .rc-paper{font-size:12px;color:var(--dim);margin-bottom:14px;font-style:italic;font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.6;}
+    .rc-paper span{color:var(--aurora1);font-style:normal;}
+    .rc-slabel{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);margin:14px 0 6px;}
+    .rc-text{font-size:13.5px;color:var(--muted);line-height:1.72;}
+    .rc-takeaway{
+      background:rgba(79,158,248,0.05);
+      border-left:2px solid var(--aurora1);
+      border-radius:0 6px 6px 0;
+      padding:12px 14px;font-size:13px;
+      color:var(--text);line-height:1.68;font-style:italic;
+      margin-top:14px;
+    }
+    .rc-takeaway.finance  {border-left-color:var(--aurora3);background:rgba(0,229,195,0.05);}
+    .rc-takeaway.intersect{border-left-color:#b89fff;background:rgba(124,77,255,0.05);}
+
+    .rc-footer{
+      padding:14px 22px 18px;border-top:0.5px solid var(--border);margin-top:18px;
+      display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    }
+    .rctags{display:flex;gap:6px;flex-wrap:wrap;}
+    .rctag{
+      background:rgba(255,255,255,0.03);color:var(--muted);
+      font-size:11px;padding:3px 9px;border-radius:4px;
+      border:0.5px solid var(--border);
+      font-family:'JetBrains Mono',monospace;
+    }
+    .rclink{font-size:12px;color:var(--aurora3);font-weight:500;text-decoration:none;display:flex;align-items:center;gap:4px;}
+    .rclink:hover{text-shadow:0 0 10px var(--aurora3);}
+
+    /* ── ABOUT ── */
+    .about-grid{display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:start;}
+    .about-text p{font-size:15px;color:var(--muted);line-height:1.88;margin-bottom:15px;}
+    .contact-card{
+      background:var(--surface2);
+      border:0.5px solid var(--border2);
+      border-radius:12px;padding:26px;
+      box-shadow:0 0 40px rgba(79,158,248,0.06);
+    }
+    .contact-card h3{
+      font-family:'DM Serif Display',serif;font-size:19px;
+      background:linear-gradient(90deg,#fff,var(--aurora3));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      margin-bottom:18px;
+    }
+    .contact-item{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:14px;}
+    .contact-item:last-child{margin-bottom:0;}
+    .contact-item i{font-size:16px;color:var(--aurora1);flex-shrink:0;}
+    .contact-item a{color:var(--aurora3);text-decoration:none;transition:color .2s;word-break:break-all;}
+    .contact-item a:hover{color:#fff;text-shadow:0 0 10px var(--aurora3);}
+
+    /* ── FOOTER ── */
+    footer{
+      background:rgba(4,8,15,0.95);
+      border-top:0.5px solid var(--border);
+      text-align:center;padding:36px 2rem;
+    }
+    .footer-name{
+      font-family:'DM Serif Display',serif;font-size:20px;
+      background:linear-gradient(90deg,var(--aurora1),var(--aurora3),var(--aurora2));
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      margin-bottom:6px;
+    }
+    .footer-role{font-size:13px;color:var(--dim);margin-bottom:5px;}
+    .footer-quote{font-size:13px;color:#2a3f5f;font-style:italic;margin-bottom:18px;}
+    .footer-links{display:flex;justify-content:center;gap:24px;margin-bottom:20px;}
+    .footer-links a{
+      color:var(--dim);font-size:13px;text-decoration:none;
+      display:inline-flex;align-items:center;gap:5px;
+      transition:color .2s,text-shadow .2s;
+    }
+    .footer-links a:hover{color:var(--aurora1);text-shadow:0 0 10px var(--aurora1);}
+    .footer-copy{font-size:11px;color:#1a2d40;}
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:700px){
+      .hero-inner,.about-grid{grid-template-columns:1fr;}
+      .hero-stats{flex-direction:row;text-align:left;gap:24px;}
+      .hero h1{font-size:34px;}
+      .grid2,.rpanel.active{grid-template-columns:1fr;}
+      nav a{margin-left:14px;font-size:12px;}
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- NAV -->
+<header>
+  <div class="nav-inner">
+    <a href="#" class="logo">Prathyusha Mardhi</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="hero-tag">AI/ML Engineer &nbsp;·&nbsp; Data Scientist</span>
+      <h1>Building <span class="grad">intelligent</span><br>systems that scale</h1>
+      <p>4 years delivering production ML, NLP, and Generative AI across healthcare and finance — from model research to real-world deployment at enterprise scale.</p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary"><i class="ti ti-code" aria-hidden="true"></i> View Projects</a>
+        <a href="https://github.com/prathyusha-git" target="_blank" class="btn-ghost"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">4+</div><div class="stat-lbl">Years Exp.</div></div>
+      <div><div class="stat-num">2</div><div class="stat-lbl">Industries</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS BAR -->
+<div class="skills-bar">
+  <div class="skills-inner">
+    <span class="skills-label">~/stack $</span>
+    <span class="skill-pill">Python</span>
+    <span class="skill-pill">PyTorch</span>
+    <span class="skill-pill">TensorFlow</span>
+    <span class="skill-pill g">LangChain</span>
+    <span class="skill-pill g">HuggingFace</span>
+    <span class="skill-pill g">RAG / LLMs</span>
+    <span class="skill-pill">Databricks</span>
+    <span class="skill-pill">Azure ML</span>
+    <span class="skill-pill">AWS SageMaker</span>
+    <span class="skill-pill p">PySpark</span>
+    <span class="skill-pill p">MLflow</span>
+    <span class="skill-pill">FastAPI</span>
+    <span class="skill-pill p">Docker / K8s</span>
+    <span class="skill-pill">Power BI</span>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projects">
+  <div class="wrap">
+    <div class="section-header">
+      <h2 class="section-title">Featured projects</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="section-sub">Hands-on builds spanning autonomous AI agents, real-time analytics, and ML systems in production.</p>
+    <div class="grid2">
+
+      <div class="pcard">
+        <div class="pcard-bar bar-blue"></div>
+        <div class="pcard-top">
+          <div class="pcard-type"><i class="ti ti-layout-dashboard" aria-hidden="true"></i> Dashboard · Analytics</div>
+          <div class="pcard-title">3MT Dashboard</div>
+          <div class="pcard-desc">An interactive analytics dashboard providing real-time visibility into metrics, trends, and KPIs — surfacing actionable insights from complex datasets with clean, intuitive visualizations.</div>
+        </div>
+        <div class="pcard-bottom">
+          <div class="ttags"><span class="ttag">Python</span><span class="ttag">Power BI</span><span class="ttag">SQL</span></div>
+          <a href="https://github.com/prathyusha-git" target="_blank" class="clink">GitHub <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-bar bar-purple"></div>
+        <div class="pcard-top">
+          <div class="pcard-type v"><i class="ti ti-robot" aria-hidden="true"></i> Generative AI · LLM</div>
+          <div class="pcard-title">AI CFO Agent</div>
+          <div class="pcard-desc">An LLM-powered autonomous agent that interprets financial data, generates executive-level reports, answers strategic queries, and surfaces forecasts — an intelligent finance co-pilot.</div>
+        </div>
+        <div class="pcard-bottom">
+          <div class="ttags"><span class="ttag">LangChain</span><span class="ttag">OpenAI</span><span class="ttag">RAG</span><span class="ttag">FastAPI</span></div>
+          <a href="https://github.com/prathyusha-git" target="_blank" class="clink">GitHub <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-bar bar-teal"></div>
+        <div class="pcard-top">
+          <div class="pcard-type t"><i class="ti ti-school" aria-hidden="true"></i> Learning · Open Source</div>
+          <div class="pcard-title">Data Science Foundations</div>
+          <div class="pcard-desc">A structured open-source repository covering core Data Science concepts — statistical analysis, ML algorithms, EDA, and model evaluation — with reproducible notebooks.</div>
+        </div>
+        <div class="pcard-bottom">
+          <div class="ttags"><span class="ttag">Python</span><span class="ttag">Scikit-learn</span><span class="ttag">Pandas</span><span class="ttag">Jupyter</span></div>
+          <a href="https://github.com/prathyusha-git" target="_blank" class="clink">GitHub <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-bar bar-coral"></div>
+        <div class="pcard-top">
+          <div class="pcard-type c"><i class="ti ti-shield-check" aria-hidden="true"></i> ML · FinTech</div>
+          <div class="pcard-title">Real-Time Fraud Detection</div>
+          <div class="pcard-desc">Streaming fraud detection pipeline using Spark and Kafka that reduced false positives by 18% and prevented $2M+ in annual losses through real-time anomaly scoring.</div>
+        </div>
+        <div class="pcard-bottom">
+          <div class="ttags"><span class="ttag">PySpark</span><span class="ttag">Kafka</span><span class="ttag">XGBoost</span><span class="ttag">AWS Lambda</span></div>
+          <a href="https://github.com/prathyusha-git" target="_blank" class="clink">GitHub <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="alt-bg" id="experience">
+  <div class="wrap">
+    <div class="section-header">
+      <h2 class="section-title">Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="section-sub">Full ML lifecycle ownership — from ideation and research to production deployment and stakeholder impact.</p>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-company">UnitedHealth Group (Optum) — USA</div>
+            <div class="tl-role">AI/ML Engineer</div>
+          </div>
+          <div class="tl-date">Jan 2025 – Present</div>
+        </div>
+        <ul class="tl-points">
+          <li>Deployed predictive ML models (PyTorch, Scikit-learn) identifying high-risk members, improving care prioritization by 32% across multiple regions.</li>
+          <li>Built NLP pipelines using BioBERT and GPT models to extract clinical entities from EHR and claims data, reducing manual review effort by 40%.</li>
+          <li>Implemented RAG-based summarization for provider notes and care coordination transcripts, cutting documentation review time by 50%.</li>
+          <li>Deployed FastAPI-based ML APIs on Azure Kubernetes Service (AKS) and GCP GKE for high-availability, low-latency real-time inference.</li>
+          <li>Applied SHAP and LIME for explainable AI, enabling clinical and compliance teams to interpret model outputs with confidence.</li>
+          <li>Introduced CI/CD automation for ML pipelines via Jenkins, Azure ML, and GCP Vertex AI, improving deployment reliability and speed.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot g"></div>
+        <div class="tl-header">
+          <div>
+            <div class="tl-company">Wells Fargo — India</div>
+            <div class="tl-role">Data Scientist</div>
+          </div>
+          <div class="tl-date">Feb 2021 – Aug 2023</div>
+        </div>
+        <ul class="tl-points">
+          <li>Built credit risk prediction models with XGBoost improving AUC by 25% for millions of customers.</li>
+          <li>Developed real-time fraud detection pipelines using Spark Streaming and Kafka, reducing false positives by 18%.</li>
+          <li>Designed personalization engines for digital banking platforms, increasing customer engagement by 22%.</li>
+          <li>Built early-warning fraud alerts, reducing annual financial losses by $2M through real-time anomaly detection.</li>
+          <li>Deployed AWS SageMaker models with automated drift detection, ensuring long-term compliance and stability.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- RESEARCH -->
+<div id="research" class="research-wrap">
+  <div class="wrap">
+    <div class="section-header">
+      <h2 class="section-title">Research &amp; Insights</h2>
+      <div class="section-line"></div>
+    </div>
+    <p class="section-sub">Summaries, personal insights, and takeaways from research papers at the intersection of AI/ML with clinical health and financial domains.</p>
+
+    <div class="rtabs">
+      <button class="rtab active" onclick="switchTab('all',this)">All</button>
+      <button class="rtab" onclick="switchTab('clinical',this)">🏥 Clinical Health AI</button>
+      <button class="rtab" onclick="switchTab('finance',this)">📈 Financial AI</button>
+      <button class="rtab" onclick="switchTab('intersect',this)">🔬 AI/ML Intersection</button>
+    </div>
+
+    <div class="rpanel active" id="panel-all">
+
+      <div class="rcard" data-domain="clinical">
+        <div class="rc-bar clinical"></div>
+        <div class="rc-body">
+          <div class="rc-domain clinical"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i> Clinical Health AI</div>
+          <div class="rc-title">LLMs in Clinical Decision Support</div>
+          <div class="rc-paper">Based on: <span>Singhal et al. (2023) — "Large Language Models Encode Clinical Knowledge"</span> · Google Research / Nature</div>
+          <div class="rc-slabel">Summary</div>
+          <div class="rc-text">Introduced Med-PaLM, evaluating LLMs on medical QA benchmarks. With instruction-tuning and RLHF, LLMs can reach near-physician-level accuracy on clinical questions — a landmark for AI-assisted diagnosis.</div>
+          <div class="rc-slabel">My Takeaway</div>
+          <div class="rc-takeaway">The real bottleneck isn't accuracy — it's trust and interpretability in clinical workflows. A 90% accurate model that can't explain its reasoning will never be adopted by clinicians. This directly shaped how I approach explainability in my healthcare ML work at Optum.</div>
+        </div>
+        <div class="rc-footer">
+          <div class="rctags"><span class="rctag">LLMs</span><span class="rctag">Clinical NLP</span><span class="rctag">RLHF</span></div>
+          <a href="https://arxiv.org/abs/2212.13138" target="_blank" class="rclink">Read Paper <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="rcard" data-domain="finance">
+        <div class="rc-bar finance"></div>
+        <div class="rc-body">
+          <div class="rc-domain finance"><i class="ti ti-trending-up" aria-hidden="true"></i> Financial AI</div>
+          <div class="rc-title">Transformer Models for Credit Risk</div>
+          <div class="rc-paper">Based on: <span>Arora et al. (2022) — "Credit Risk Assessment Using Deep Learning"</span> · Journal of Financial Data Science</div>
+          <div class="rc-slabel">Summary</div>
+          <div class="rc-text">Benchmarked transformer architectures against gradient boosting for credit default prediction. Transformers captured long-range feature interactions in transaction histories that tree models consistently missed — especially for thin-file applicants.</div>
+          <div class="rc-slabel">My Takeaway</div>
+          <div class="rc-takeaway finance">Gradient boosting still wins on tabular data with strong feature engineering — but for sequence-heavy financial data like transaction logs, transformers are quietly becoming the default. Validated architectural choices I made during fraud detection work at Wells Fargo.</div>
+        </div>
+        <div class="rc-footer">
+          <div class="rctags"><span class="rctag">Transformers</span><span class="rctag">Credit Risk</span><span class="rctag">XGBoost</span></div>
+          <a href="https://arxiv.org/abs/2207.11486" target="_blank" class="rclink">Read Paper <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="rcard" data-domain="clinical">
+        <div class="rc-bar clinical"></div>
+        <div class="rc-body">
+          <div class="rc-domain clinical"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i> Clinical Health AI</div>
+          <div class="rc-title">RAG Pipelines for EHR Summarization</div>
+          <div class="rc-paper">Based on: <span>Van Veen et al. (2023) — "Clinical Text Summarization with LLMs"</span> · Stanford / arXiv</div>
+          <div class="rc-slabel">Summary</div>
+          <div class="rc-text">Explored retrieval-augmented generation for summarizing unstructured EHR notes. RAG with domain-specific vector stores significantly outperformed general-purpose summarization on clinical coherence metrics across zero-shot, few-shot, and fine-tuned settings.</div>
+          <div class="rc-slabel">My Takeaway</div>
+          <div class="rc-takeaway">Healthcare text breaks general-purpose models — abbreviations, negations, and clinical shorthand are everywhere. Fine-tuned embeddings on domain corpora aren't optional, they're essential. Reinforced the RAG architecture I built for provider note summarization at Optum.</div>
+        </div>
+        <div class="rc-footer">
+          <div class="rctags"><span class="rctag">RAG</span><span class="rctag">EHR</span><span class="rctag">BioBERT</span></div>
+          <a href="https://arxiv.org/abs/2306.00022" target="_blank" class="rclink">Read Paper <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="rcard" data-domain="finance">
+        <div class="rc-bar finance"></div>
+        <div class="rc-body">
+          <div class="rc-domain finance"><i class="ti ti-trending-up" aria-hidden="true"></i> Financial AI</div>
+          <div class="rc-title">Explainability in Financial ML Models</div>
+          <div class="rc-paper">Based on: <span>Lundberg &amp; Lee (2017) — "A Unified Approach to Interpreting Model Predictions"</span> · NeurIPS</div>
+          <div class="rc-slabel">Summary</div>
+          <div class="rc-text">Introduced SHAP (SHapley Additive exPlanations), a unified framework for interpreting any ML model. SHAP values offer both local (per-prediction) and global interpretability — critical for regulatory compliance in financial services.</div>
+          <div class="rc-slabel">My Takeaway</div>
+          <div class="rc-takeaway finance">In regulated industries, a model's explainability is as important as its accuracy. SHAP became the standard in my credit risk work — not just for validation, but for convincing compliance teams that AI decisions are auditable and fair.</div>
+        </div>
+        <div class="rc-footer">
+          <div class="rctags"><span class="rctag">SHAP</span><span class="rctag">Explainability</span><span class="rctag">Compliance</span></div>
+          <a href="https://arxiv.org/abs/1705.07874" target="_blank" class="rclink">Read Paper <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="rcard" data-domain="intersect">
+        <div class="rc-bar intersect"></div>
+        <div class="rc-body">
+          <div class="rc-domain intersect"><i class="ti ti-atom" aria-hidden="true"></i> AI/ML Intersection</div>
+          <div class="rc-title">Federated Learning Across Healthcare &amp; Finance</div>
+          <div class="rc-paper">Based on: <span>Rieke et al. (2020) — "The Future of Digital Health with Federated Learning"</span> · Nature Digital Medicine</div>
+          <div class="rc-slabel">Summary</div>
+          <div class="rc-text">Federated learning enables model training across decentralized data silos — critical in healthcare (HIPAA) and finance (GDPR) where raw data can never be shared. Examined convergence challenges and privacy guarantees on non-IID data across institutions.</div>
+          <div class="rc-slabel">My Takeaway</div>
+          <div class="rc-takeaway intersect">Federated learning solves the regulatory data problem both my industries face — but non-IID data distribution is a real, underappreciated production challenge. The future of privacy-preserving AI in healthcare and finance runs through this architecture.</div>
+        </div>
+        <div class="rc-footer">
+          <div class="rctags"><span class="rctag">Federated Learning</span><span class="rctag">HIPAA</span><span class="rctag">GDPR</span></div>
+          <a href="https://www.nature.com/articles/s41746-020-00323-1" target="_blank" class="rclink">Read Paper <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="rcard" data-domain="intersect">
+        <div class="rc-bar intersect"></div>
+        <div class="rc-body">
+          <div class="rc-domain intersect"><i class="ti ti-atom" aria-hidden="true"></i> AI/ML Intersection</div>
+          <div class="rc-title">Foundation Models for Structured Data</div>
+          <div class="rc-paper">Based on: <span>Borisov et al. (2022) — "Deep Neural Networks and Tabular Data: A Survey"</span> · IEEE TNNLS</div>
+          <div class="rc-slabel">Summary</div>
+          <div class="rc-text">Comprehensive survey comparing transformers, MLPs, and hybrid models against tree-based methods on tabular data. Found no single method dominates across all tabular settings; domain feature engineering remains highly impactful in both healthcare and finance.</div>
+          <div class="rc-slabel">My Takeaway</div>
+          <div class="rc-takeaway intersect">The hype around transformers for tabular data is real but overstated. In production healthcare and finance settings, well-tuned XGBoost with strong domain features consistently outperforms deep models unless you have truly large datasets. Architecture choice must be domain-aware.</div>
+        </div>
+        <div class="rc-footer">
+          <div class="rctags"><span class="rctag">Tabular Data</span><span class="rctag">Transformers</span><span class="rctag">XGBoost</span></div>
+          <a href="https://arxiv.org/abs/2110.01889" target="_blank" class="rclink">Read Paper <i class="ti ti-external-link" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="rpanel" id="panel-clinical"></div>
+    <div class="rpanel" id="panel-finance"></div>
+    <div class="rpanel" id="panel-intersect"></div>
+
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="alt-bg about-wrap" id="about">
+  <div class="wrap">
+    <div class="section-header">
+      <h2 class="section-title">About me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm an AI/ML Engineer and Data Scientist with around 4 years of industry experience building and deploying scalable machine learning, NLP, and Generative AI solutions across healthcare and financial domains.</p>
+        <p>I specialize in predictive modeling, deep learning, LLMs, and RAG pipelines — covering the full ML lifecycle from data engineering and feature development through model deployment, monitoring, and explainability. Outside of building systems, I stay close to the research frontier, reading and writing about papers at the intersection of AI with clinical health and finance.</p>
+        <p>I hold an MS in Information Systems (Data Science Specialization) from Kansas State University.</p>
+      </div>
+      <div class="contact-card" id="contact">
+        <h3>Get in touch</h3>
+        <div class="contact-item"><i class="ti ti-mail" aria-hidden="true"></i><a href="mailto:prathyushamardhi3@gmail.com">prathyushamardhi3@gmail.com</a></div>
+        <div class="contact-item"><i class="ti ti-brand-linkedin" aria-hidden="true"></i><a href="https://www.linkedin.com/in/prathyushareddy282" target="_blank">linkedin.com/in/prathyushareddy282</a></div>
+        <div class="contact-item"><i class="ti ti-brand-github" aria-hidden="true"></i><a href="https://github.com/prathyusha-git" target="_blank">github.com/prathyusha-git</a></div>
+        <div class="contact-item"><i class="ti ti-map-pin" aria-hidden="true"></i>Arlington, Texas</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Prathyusha Mardhi</div>
+  <div class="footer-role">AI/ML Engineer &nbsp;·&nbsp; Data Scientist &nbsp;·&nbsp; Researcher</div>
+  <div class="footer-quote">"Turning data into decisions. Building systems that think."</div>
+  <div class="footer-links">
+    <a href="mailto:prathyushamardhi3@gmail.com"><i class="ti ti-mail" aria-hidden="true"></i> Email</a>
+    <a href="https://www.linkedin.com/in/prathyushareddy282" target="_blank"><i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn</a>
+    <a href="https://github.com/prathyusha-git" target="_blank"><i class="ti ti-brand-github" aria-hidden="true"></i> GitHub</a>
+  </div>
+  <div class="footer-copy">&copy; 2026 Prathyusha Mardhi. All rights reserved.</div>
+</footer>
+
+<!-- STARFIELD -->
+<script>
+(function(){
+  const c=document.getElementById('stars'),ctx=c.getContext('2d');
+  function resize(){c.width=window.innerWidth;c.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  const stars=Array.from({length:180},()=>({
+    x:Math.random()*c.width,y:Math.random()*c.height,
+    r:Math.random()*1.2+0.2,
+    o:Math.random()*0.6+0.1,
+    s:Math.random()*0.4+0.05,
+    d:Math.random()<0.5?1:-1
+  }));
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    stars.forEach(s=>{
+      s.o+=s.s*0.008*s.d;
+      if(s.o>0.7||s.o<0.1)s.d*=-1;
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(180,210,255,${s.o})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+function switchTab(domain,el){
+  document.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.rpanel').forEach(p=>p.classList.remove('active'));
+  if(domain==='all'){document.getElementById('panel-all').classList.add('active');return;}
+  const target=document.getElementById('panel-'+domain);
+  target.innerHTML='';
+  let found=0;
+  document.querySelectorAll('#panel-all .rcard').forEach(card=>{
+    if(card.dataset.domain===domain){target.appendChild(card.cloneNode(true));found++;}
+  });
+  if(!found) target.innerHTML='<div style="grid-column:1/-1;color:var(--muted);font-size:14px;padding:24px 0;">More posts coming soon in this category.</div>';
+  target.classList.add('active');
+}
+</script>
+</body>
+</html>
